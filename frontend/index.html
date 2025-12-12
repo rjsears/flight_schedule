@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Schedule Pro - Data Downloader</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Flight Schedule Pro</h1>
+            <p class="subtitle">Data Downloader</p>
+            <div id="config-status" class="config-status"></div>
+        </header>
+
+        <main>
+            <!-- Reservations Section -->
+            <section class="card">
+                <h2>Reservations / Schedule</h2>
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="res-start-date">Start Date</label>
+                        <input type="date" id="res-start-date">
+                    </div>
+                    <div class="filter-group">
+                        <label for="res-end-date">End Date</label>
+                        <input type="date" id="res-end-date">
+                    </div>
+                    <div class="filter-group">
+                        <label for="res-type">Type</label>
+                        <select id="res-type">
+                            <option value="">All Types</option>
+                            <option value="0">Standard</option>
+                            <option value="1">Maintenance</option>
+                            <option value="2">Class</option>
+                            <option value="3">Meeting</option>
+                            <option value="10">Instructor Time Off</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button onclick="loadReservations()" class="btn btn-primary">View Data</button>
+                    <button onclick="downloadReservationsCSV()" class="btn btn-success">Download CSV</button>
+                </div>
+                <div id="reservations-result" class="result-area"></div>
+            </section>
+
+            <!-- Core Data Section -->
+            <section class="card">
+                <h2>Core Data</h2>
+                <div class="data-grid">
+                    <div class="data-item">
+                        <h3>Aircraft</h3>
+                        <div class="actions">
+                            <button onclick="loadData('aircraft')" class="btn btn-primary btn-sm">View</button>
+                            <button onclick="downloadCSV('aircraft')" class="btn btn-success btn-sm">CSV</button>
+                        </div>
+                    </div>
+                    <div class="data-item">
+                        <h3>Instructors</h3>
+                        <div class="actions">
+                            <button onclick="loadData('instructors')" class="btn btn-primary btn-sm">View</button>
+                            <button onclick="downloadCSV('instructors')" class="btn btn-success btn-sm">CSV</button>
+                        </div>
+                    </div>
+                    <div class="data-item">
+                        <h3>Users</h3>
+                        <div class="actions">
+                            <button onclick="loadData('users')" class="btn btn-primary btn-sm">View</button>
+                            <button onclick="downloadCSV('users')" class="btn btn-success btn-sm">CSV</button>
+                        </div>
+                    </div>
+                    <div class="data-item">
+                        <h3>Equipment</h3>
+                        <div class="actions">
+                            <button onclick="loadData('equipment')" class="btn btn-primary btn-sm">View</button>
+                            <button onclick="downloadCSV('equipment')" class="btn btn-success btn-sm">CSV</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="core-result" class="result-area"></div>
+            </section>
+
+            <!-- Reports Section -->
+            <section class="card">
+                <h2>Reports</h2>
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="report-type">Report Type</label>
+                        <select id="report-type">
+                            <option value="">Select a report...</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="report-start-date">Start Date (optional)</label>
+                        <input type="date" id="report-start-date">
+                    </div>
+                </div>
+                <div class="actions">
+                    <button onclick="loadReport()" class="btn btn-primary">View Data</button>
+                    <button onclick="downloadReportCSV()" class="btn btn-success">Download CSV</button>
+                </div>
+                <div id="reports-result" class="result-area"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Flight Schedule Pro Data Downloader</p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading" class="loading-overlay hidden">
+        <div class="spinner"></div>
+        <p>Loading data...</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
